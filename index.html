@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My SkyLens Style Site</title>
+  <meta name="description" content="A simple, aesthetic one-page website you can deploy on GitHub Pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;          /* deep night */
+      --fg: #e7ecff;          /* light text */
+      --muted: #b8c0ff;       /* muted text */
+      --brand: #7aa2ff;       /* accent */
+      --card: #121937;        /* card background */
+      --card-2: #0f1530;      /* deeper */
+      --glow: 0 0 40px rgba(122,162,255,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+    /* Starry gradient backdrop */
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(122,162,255,.18), transparent 50%),
+                  radial-gradient(800px 400px at 10% 10%, rgba(183,121,255,.14), transparent 55%),
+                  radial-gradient(600px 300px at 50% 120%, rgba(81,234,255,.12), transparent 60%),
+                  linear-gradient(180deg, #0b1020 0%, #0a0f1c 100%);
+      filter: saturate(120%);
+    }
+    .stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
+    .stars span{position:absolute;display:block;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:var(--glow);animation: twinkle 4s linear infinite}
+    @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.9)} 50%{opacity:1;transform:scale(1.2)}}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter: blur(8px);background:rgba(11,16,32,.55);border-bottom:1px solid rgba(255,255,255,.06);z-index:10}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.4px}
+    .logo{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg, #7aa2ff, #b779ff, #51eaff, #7aa2ff);box-shadow:var(--glow)}
+    nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;opacity:.85}
+    nav a:hover{opacity:1;color:#fff}
+
+    /* Sections */
+    section{max-width:1100px;margin:0 auto;padding:64px 16px}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding-top:54px;padding-bottom:24px}
+    .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:0 0 14px}
+    .hero p{font-size:clamp(16px,2.6vw,18px);color:var(--muted);margin:0 0 24px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--brand);color:#06102a;border:none;padding:12px 18px;border-radius:14px;font-weight:700;cursor:pointer;box-shadow:var(--glow)}
+    .btn.ghost{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.18)}
+    .preview{background:linear-gradient(130deg, rgba(122,162,255,.12), rgba(81,234,255,.10));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .preview img{width:100%;height:auto;border-radius:12px;display:block}
+
+    /* Cards / features */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 8px}
+    .card p{color:var(--muted);margin:0}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08);opacity:.95}
+    .foot{max-width:1100px;margin:0 auto;padding:28px 16px;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      nav a{margin-left:12px}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- decorative stars -->
+  <div class="stars" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="logo"></span> <span id="siteName">Your Name</span></div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <h1>Look up. Make something beautiful.</h1>
+        <p>Replace this text with your own — your project, your story, your vibe. You can edit everything in this file.</p>
+        <div class="cta">
+          <a class="btn" href="#gallery">See Gallery</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="preview">
+        <!-- Swap this image URL with your own or an /images/your-file.jpg you upload -->
+        <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=1400&auto=format&fit=crop" alt="Starry night preview" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Fast & Free</h3>
+          <p>Hosted on GitHub Pages. No servers. No payment. Just publish.</p>
+        </article>
+        <article class="card">
+          <h3>Customizable</h3>
+          <p>Edit text, colors, and images. Add more sections as you grow.</p>
+        </article>
+        <article class="card">
+          <h3>Mobile Friendly</h3>
+          <p>Looks good on phones and laptops with responsive layout.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <p class="muted">Swap these with your own images. Upload into an <code>images/</code> folder and change the <code>src</code>.</p>
+      <div class="gallery">
+        <img src="https://picsum.photos/seed/sky1/600/400" alt="Gallery item 1">
+        <img src="https://picsum.photos/seed/sky2/600/400" alt="Gallery item 2">
+        <img src="https://picsum.photos/seed/sky3/600/400" alt="Gallery item 3">
+        <img src="https://picsum.photos/seed/sky4/600/400" alt="Gallery item 4">
+        <img src="https://picsum.photos/seed/sky5/600/400" alt="Gallery item 5">
+        <img src="https://picsum.photos/seed/sky6/600/400" alt="Gallery item 6">
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+      <p>Instagram: <a href="https://instagram.com/yourhandle" target="_blank" rel="noreferrer">@yourhandle</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">© <span id="year"></span> <span id="owner">Your Name</span>. Built with ❤️ on GitHub Pages.</div>
+  </footer>
+
+  <script>
+    // Fill decorative stars randomly
+    const layer = document.querySelector('.stars');
+    const makeStar = () => {
+      const s = document.createElement('span');
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.opacity = String(Math.random()*0.9 + 0.1);
+      s.style.transform = `scale(${Math.random()*1.2 + 0.4})`;
+      s.style.animationDelay = (Math.random()*4).toFixed(2) + 's';
+      layer.appendChild(s);
+    };
+    for(let i=0;i<120;i++) makeStar();
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      })
+    })
+
+    // Quick rename helper – edit these two to set your site name & owner once
+    document.getElementById('siteName').textContent = 'Your Name';
+    document.getElementById('owner').textContent = 'Your Name';
+  </script>
+</body>
+</html>
